@@ -1,4 +1,4 @@
-﻿using Lesson_9___Homework.Database;
+﻿using Lesson_9___Homework.Database.Concrete;
 using Lesson_9___Homework.Models.Abstract;
 using Lesson_9___Homework.Service.Abstract;
 using Lesson_9___Homework.Service.Interface;
@@ -13,6 +13,7 @@ internal class StaffService : BaseService, IStaffService
     public void Add(Staff obj)
     {
         base._bank.Staffs.Add(obj);
+        _bank.SaveStaffs();
     }
 
     public void DeleteByID(Guid id)
@@ -22,16 +23,19 @@ internal class StaffService : BaseService, IStaffService
 
     public List<Staff> GetAll()
     {
+        _bank.LoadStaffs();
         return base._bank.Staffs;
     }
 
     public void Update(Staff obj)
     {
         Console.WriteLine("Operation is not exist.");
+        _bank.SaveStaffs();
     }
 
     public double TotalSalary()
     {
+        _bank.LoadStaffs();
         return base._bank.Staffs.Sum(s => s.Salary);
     }
 }

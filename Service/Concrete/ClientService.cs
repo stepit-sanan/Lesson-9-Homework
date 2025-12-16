@@ -1,4 +1,4 @@
-﻿using Lesson_9___Homework.Database;
+﻿using Lesson_9___Homework.Database.Concrete;
 using Lesson_9___Homework.Models.Concrete;
 using Lesson_9___Homework.Service.Abstract;
 using Lesson_9___Homework.Service.Interface;
@@ -12,6 +12,7 @@ internal class ClientService : BaseService, IClientService
     public void Add(Client obj)
     {
         base._bank.Clients.Add(obj);
+        _bank.SaveClients();
     }
 
     public void DeleteByID(Guid id)
@@ -21,11 +22,13 @@ internal class ClientService : BaseService, IClientService
 
     public List<Client> GetAll()
     {
+        _bank.LoadClients();
         return base._bank.Clients;
     }
 
     public Client GetByIndex(int index)
     {
+        _bank.LoadClients();
         return base._bank.Clients[index];
     }
 

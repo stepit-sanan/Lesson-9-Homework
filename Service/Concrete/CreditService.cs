@@ -1,4 +1,4 @@
-﻿using Lesson_9___Homework.Database;
+﻿using Lesson_9___Homework.Database.Concrete;
 using Lesson_9___Homework.Models.Concrete;
 using Lesson_9___Homework.Service.Abstract;
 using Lesson_9___Homework.Service.Interface;
@@ -12,6 +12,7 @@ internal class CreditService : BaseService, ICreditService
     public void Add(Credit obj)
     {
         base._bank.Credits.Add(obj);
+        _bank.SaveCredits();
     }
 
     public void DeleteByID(Guid id)
@@ -21,6 +22,7 @@ internal class CreditService : BaseService, ICreditService
 
     public List<Credit> GetAll()
     {
+        _bank.LoadCredits();
         return base._bank.Credits;
     }
 

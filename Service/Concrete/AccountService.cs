@@ -1,4 +1,4 @@
-﻿using Lesson_9___Homework.Database;
+﻿using Lesson_9___Homework.Database.Concrete;
 using Lesson_9___Homework.Models.Concrete;
 using Lesson_9___Homework.Service.Abstract;
 using Lesson_9___Homework.Service.Interface;
@@ -12,6 +12,7 @@ internal class AccountService : BaseService, IAccountService
     public void Add(Account obj)
     {
         base._bank.Accounts.Add(obj);
+        _bank.SaveAccounts();
     }
 
     public void DeleteByID(Guid id)
@@ -21,6 +22,7 @@ internal class AccountService : BaseService, IAccountService
 
     public List<Account> GetAll()
     {
+        _bank.LoadAccounts();
         return base._bank.Accounts;
     }
 
@@ -31,6 +33,7 @@ internal class AccountService : BaseService, IAccountService
 
     public Account? GetByUsernameAndPassword(string username, string password)
     {
+        _bank.LoadAccounts();
         return base._bank.Accounts.FirstOrDefault(a => a.Username == username && a.Password == password);
     }
 }
