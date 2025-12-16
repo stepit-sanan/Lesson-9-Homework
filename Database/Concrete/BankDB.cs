@@ -58,11 +58,11 @@ internal class BankDB : IBankDB
 
     ////////////////////////////////////////////////////////////////////////
 
-    public void LoadStaffs() => _staffJson.LoadData();
-    public void LoadClients() => _clientJson.LoadData();
-    public void LoadCredits() => _creditJson.LoadData();
-    public void LoadOperations() => _operationJson.LoadData();
-    public void LoadAccounts() => _accountJson.LoadData();
+    public void LoadStaffs() => Staffs = _staffJson.LoadData();
+    public void LoadClients() => Clients = _clientJson.LoadData();
+    public void LoadCredits() => Credits = _creditJson.LoadData();
+    public void LoadOperations() => Operations = _operationJson.LoadData();
+    public void LoadAccounts() => Accounts = _accountJson.LoadData();
 
     public void SaveStaffs() => _staffJson.SaveDatas(Staffs);
     public void SaveClients() => _clientJson.SaveDatas(Clients);

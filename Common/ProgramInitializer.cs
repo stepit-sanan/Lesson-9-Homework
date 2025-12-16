@@ -69,5 +69,9 @@ internal static class ProgramInitializer
         };
 
         unitOfWork.ClientService.Add(client1);
+
+
+
+        unitOfWork.BankService.SaveAllChanges();
     }
 }

@@ -17,4 +17,9 @@ internal class BankService : BaseService, IBankService
     {
         return base._bank.Percent;
     }
+
+    public void SaveAllChanges() //Init prosesinde istifade edirem
+    {
+        base._bank.SaveDatas();
+    }
 }

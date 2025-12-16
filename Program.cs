@@ -5,11 +5,10 @@ using Lesson_9___Homework.Models.Concrete;
 using Lesson_9___Homework.UnitOfWork.Concrete;
 
 UnitOfWork unitOfWork = new();
-ProgramInitializer.InitProgram(unitOfWork);
+//ProgramInitializer.InitProgram(unitOfWork); //ilk defe program aktiv edildikde ve ya program sifirlanmaq lazim olduqda bu kod istifade edilir
 
-bool program = true;
-bool loginProgram = true;
 int menuSelection = 0;
+bool program = true;
 
 //main
 while (program)
@@ -33,6 +32,8 @@ while (program)
 
         if (account != null) // account tapilsa
         {
+            bool loginProgram = true;
+
             while (loginProgram)
             {
                 Console.Clear();
